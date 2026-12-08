@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "Live Location",
+    "slug": "live-location",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "scheme": "livelocation",
+    "ios": {
+      "bundleIdentifier": "com.yourname.livelocation",
+      "config": { "googleMapsApiKey": "YOUR_GOOGLE_MAPS_API_KEY" },
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Your location is shared with the groups you join.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Share your location with your group even when the app is in the background.",
+        "UIBackgroundModes": ["location", "remote-notification"]
+      }
+    },
+    "android": {
+      "package": "com.yourname.livelocation",
+      "googleServicesFile": "./google-services.json",
+      "config": { "googleMaps": { "apiKey": "YOUR_GOOGLE_MAPS_API_KEY" } },
+      "permissions": [
+        "ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION", "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE", "FOREGROUND_SERVICE_LOCATION", "POST_NOTIFICATIONS"
+      ]
+    },
+    "plugins": [
+      ["expo-location", {
+        "isAndroidBackgroundLocationEnabled": true,
+        "isAndroidForegroundServiceEnabled": true,
+        "locationAlwaysAndWhenInUsePermission": "Share your location with your group even when the app is in the background."
+      }],
+      "expo-notifications",
+      "expo-dev-client"
+    ]
+  }
+}
